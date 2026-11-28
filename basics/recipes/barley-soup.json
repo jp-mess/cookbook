@@ -1,0 +1,30 @@
+{
+  "name": "barley soup",
+  "instructions": "BARLEY SOUP \u2014 the recipe predicted by [[basque-pepper-stews]]'s variant D (the instapot barley + lentil swap with the peppers \u2192 carrots idea). I ended up doing it, and it's its own recipe now (2026-11-23).\n\nTHE BUILD:\n- BARLEY + BLACK LENTILS\n- ONION + CARROTS + CELERY\n- TOMATO\n- CHICKEN BOUILLON (of course)\n- BAY LEAF\n- TOMATO PASTE and HERBES DE PROVENCE secondary.",
+  "notes": "=== BORN FROM THE BASQUE FILE (2026-11-23) ===\n\n[[basque-pepper-stews]]'s variant D noted you could do black lentils, barley, onion/carrot/celery and tomato and sort of make a new recipe \u2014 swapping the chickpeas for barley + lentils (instapot logic) and the peppers for carrots (the peppers are more tied to the chickpeas). I ended up doing that, and it leaves the chicken stock + raw tomato + bell peppers core behind, so it stands alone as barley soup.\n\n=== SIBLING RECIPES ===\n\n- [[basque-pepper-stews]]: the parent family (chicken stock + raw tomato + bell peppers core).\n- [[shittake-lentil-soup]]: the other instapot lentil soup (dark-stock register).",
+  "why_i_like_this_recipe": "",
+  "tags": [
+    "soup/stew",
+    "beans",
+    "pass"
+  ],
+  "ingredients": [
+    "barley",
+    "black lentils",
+    "yellow onions",
+    "carrots",
+    "celery",
+    "tomatoes",
+    "chicken bouillon",
+    "bay leaf"
+  ],
+  "secondary_ingredients": [
+    "tomato paste",
+    "herbes de provence"
+  ],
+  "clashing_ingredients": [],
+  "want_to_try": [
+    "quinoa"
+  ],
+  "original_chef": "Mine \u2014 split off from the basque pepper stew family's instapot variant."
+}

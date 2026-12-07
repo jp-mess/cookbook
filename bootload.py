@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Bootload script: Initialize database with ingredients, tags, and recipes from basics/ folder.
-- Ingredients from basics/ingredients/*.txt (filename = ingredient type)
-- Tags from basics/tags/*.txt (filename = subtag name)
-- Recipes from basics/recipes/*.json (JSON recipe files)
+Bootload script: Initialize database with ingredients, tags, and recipes from raw/ folder.
+- Ingredients from raw/ingredients/*.txt (filename = ingredient type)
+- Tags from raw/tags/*.txt (filename = subtag name)
+- Recipes from raw/recipes/*.json (JSON recipe files)
 """
 import sys
 from pathlib import Path
@@ -146,7 +146,7 @@ def reset_database(db):
 
 
 def bootload_ingredients(db, ingredients_dir: Path):
-    """Load all ingredients from basics/ingredients/ folder."""
+    """Load all ingredients from raw/ingredients/ folder."""
     print("\n" + "="*70)
     print("Loading Ingredients")
     print("="*70)
@@ -210,7 +210,7 @@ def bootload_ingredients(db, ingredients_dir: Path):
 
 
 def bootload_bundles(db, bundles_file: Path):
-    """Load ingredient bundles from basics/bundles.txt.
+    """Load ingredient bundles from raw/bundles.txt.
 
     Format: one bundle per line — 'bundle name: member1, member2, ...'
     Lines starting with # and blank lines are ignored.
@@ -281,7 +281,7 @@ def bootload_bundles(db, bundles_file: Path):
 
 
 def bootload_tags(db, tags_dir: Path):
-    """Load all tags from basics/tags/ folder."""
+    """Load all tags from raw/tags/ folder."""
     print("\n" + "="*70)
     print("Loading Tags")
     print("="*70)
@@ -349,13 +349,16 @@ def bootload_tags(db, tags_dir: Path):
     print(f"\n  Total: {total_tags} tags added across {len(tag_files)} subtags")
 
 
-def bootload_recipes(db, recipes_dir: Path) -> int:
-    """Load all recipes from basics/recipes/ folder."""
+def bootload_recipes(db, recipes_dirs: list) -> int:
+    """Load all recipes from raw/recipes/ and core/recipes/ folders."""
     print("\n" + "="*70)
     print("Loading Recipes")
     print("="*70)
     
-    recipe_files = sorted(recipes_dir.glob('*.json'))
+    recipe_files = sorted(
+        (p for d in recipes_dirs for p in d.glob('*.json')),
+        key=lambda p: p.stem
+    )
     
     if not recipe_files:
         print("  ✗ No recipe files found")
@@ -505,7 +508,7 @@ def bootload_recipes(db, recipes_dir: Path) -> int:
     return total_recipes
 
 
-def verify_recipes(db, recipes_dir: Path):
+def verify_recipes(db, recipes_dirs: list):
     """Verify all recipes in database match their JSON files."""
     print("\n" + "="*70)
     print("Verifying Recipes")
@@ -520,7 +523,7 @@ def verify_recipes(db, recipes_dir: Path):
         return
     
     # Get all JSON files
-    json_files = {f.stem: f for f in recipes_dir.glob('*.json')}
+    json_files = {f.stem: f for d in recipes_dirs for f in d.glob('*.json')}
     
     issues_found = []
     verified_count = 0
@@ -684,9 +687,9 @@ def main():
     
     # Get paths
     project_root = Path(__file__).parent
-    ingredients_dir = project_root / 'basics' / 'ingredients'
-    tags_dir = project_root / 'basics' / 'tags'
-    recipes_dir = project_root / 'basics' / 'recipes'
+    ingredients_dir = project_root / 'raw' / 'ingredients'
+    tags_dir = project_root / 'raw' / 'tags'
+    recipes_dirs = [project_root / 'raw' / 'recipes', project_root / 'core' / 'recipes']
     
     # Check directories exist
     if not ingredients_dir.exists():
@@ -697,9 +700,19 @@ def main():
         print(f"✗ Error: {tags_dir} does not exist")
         sys.exit(1)
     
-    # Recipes directory is optional
-    if not recipes_dir.exists():
-        recipes_dir.mkdir(parents=True, exist_ok=True)
+    # Recipe directories are optional
+    for d in recipes_dirs:
+        if not d.exists():
+            d.mkdir(parents=True, exist_ok=True)
+
+    # A recipe must live in exactly one of raw/ and core/
+    seen = {}
+    for d in recipes_dirs:
+        for p in d.glob('*.json'):
+            if p.stem in seen:
+                print(f"\u2717 Error: recipe '{p.stem}' exists in both {seen[p.stem].parent} and {d}")
+                sys.exit(1)
+            seen[p.stem] = p
     
     # Preflight check: verify no duplicate ingredients
     if not preflight_check_ingredients(ingredients_dir):
@@ -722,7 +735,7 @@ def main():
         db.commit()  # Ensure ingredients are committed before loading tags/recipes
 
         # Load bundles (after ingredients - bundles reference ingredients)
-        bootload_bundles(db, project_root / 'basics' / 'bundles.txt')
+        bootload_bundles(db, project_root / 'raw' / 'bundles.txt')
         db.commit()
 
         # Load tags (must be second - recipes depend on tags)
@@ -730,20 +743,20 @@ def main():
         db.commit()  # Ensure tags are committed before loading recipes
         
         # Load recipes (must be last - depends on ingredients and tags)
-        bootload_recipes(db, recipes_dir)
+        bootload_recipes(db, recipes_dirs)
         db.commit()  # Ensure recipes are committed
         
         # Verify all recipes match their JSON files
-        verify_recipes(db, recipes_dir)
+        verify_recipes(db, recipes_dirs)
         
         print("\n" + "="*70)
         print("BOOTLOAD COMPLETE")
         print("="*70)
         print("\nDatabase initialized with:")
-        print("  - Ingredients (from basics/ingredients/)")
-        print("  - Bundles (from basics/bundles.txt)")
-        print("  - Tags (from basics/tags/)")
-        print("  - Recipes (from basics/recipes/)")
+        print("  - Ingredients (from raw/ingredients/)")
+        print("  - Bundles (from raw/bundles.txt)")
+        print("  - Tags (from raw/tags/)")
+        print("  - Recipes (from raw/recipes/ and core/recipes/)")
         print()
         
     except Exception as e:

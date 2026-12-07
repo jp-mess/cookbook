@@ -66,7 +66,7 @@ class Bundle(Base):
     Bundles associate close ingredient variants (e.g. 'bell peppers' bundles
     bell peppers + fire roasted bell peppers) and non-regex-relatable pairs
     (e.g. marmite + vegemite) so a search for the bundle name matches every
-    member ingredient. Defined in basics/bundles.txt.
+    member ingredient. Defined in raw/bundles.txt.
     """
     __tablename__ = 'bundles'
 

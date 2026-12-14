@@ -1,7 +1,7 @@
 {
   "name": "egg salad",
   "instructions": "",
-  "notes": "",
+  "notes": "CILANTRO (2026-12-14): cilantro works as well, instead of the mint — secondary.",
   "why_i_like_this_recipe": "",
   "tags": [
     "pass",
@@ -17,7 +17,9 @@
     "mayonnaise",
     "dijon mustard"
   ],
-  "secondary_ingredients": [],
+  "secondary_ingredients": [
+    "cilantro"
+  ],
   "clashing_ingredients": [],
   "want_to_try": []
 }

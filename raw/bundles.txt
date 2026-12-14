@@ -1,7 +1,7 @@
 # Ingredient bundles — group related ingredients under a common search token.
 # Format: bundle name: member1, member2, ...
 # Searching for the bundle name matches ALL member ingredients.
-# Members must be canonical ingredients (from basics/ingredients/).
+# Members must be canonical ingredients (from raw/ingredients/).
 # A bundle name MAY also be a real ingredient name (search unions both).
 
 bell peppers: bell peppers, fire roasted bell peppers, green bell peppers

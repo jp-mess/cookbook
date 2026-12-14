@@ -1,0 +1,48 @@
+:root {
+  --bg: #fbf8f3;
+  --text: #2b2622;
+  --muted: #7a6f66;
+  --accent: #9a4a24;
+  --rule: #e4dcd1;
+  --card: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a18;
+    --text: #ece6df;
+    --muted: #a89d93;
+    --accent: #e08a5c;
+    --rule: #3a3531;
+    --card: #252220;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 18px/1.6 Georgia, "Iowan Old Style", serif;
+}
+main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+a { color: var(--accent); }
+h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 .25rem; }
+h2 {
+  font: 600 .8rem/1 system-ui, sans-serif;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  border-bottom: 1px solid var(--rule); padding-bottom: .5rem; margin: 2.5rem 0 1rem;
+}
+h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+.byline, .back { font: .9rem system-ui, sans-serif; color: var(--muted); }
+.back { display: inline-block; margin-bottom: 1.5rem; text-decoration: none; }
+ul, ol { padding-left: 1.25rem; }
+li { margin: .35rem 0; }
+.callout {
+  background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+  padding: .75rem 1rem; border-radius: 4px; margin: 1rem 0;
+}
+.todo { color: var(--muted); font-style: italic; }
+.recipe-list { list-style: none; padding: 0; }
+.recipe-list li { border-bottom: 1px solid var(--rule); margin: 0; }
+.recipe-list a { display: block; padding: .9rem 0; text-decoration: none; color: var(--text); }
+.recipe-list a:hover { color: var(--accent); }
+.recipe-list span { display: block; font: .85rem system-ui, sans-serif; color: var(--muted); }

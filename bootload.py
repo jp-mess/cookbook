@@ -3,7 +3,7 @@
 Bootload script: Initialize database with ingredients, tags, and recipes from raw/ folder.
 - Ingredients from raw/ingredients/*.txt (filename = ingredient type)
 - Tags from raw/tags/*.txt (filename = subtag name)
-- Recipes from raw/recipes/*.json (JSON recipe files)
+- Recipes from logbook/recipes/*.json (JSON recipe files)
 """
 import sys
 from pathlib import Path
@@ -350,7 +350,7 @@ def bootload_tags(db, tags_dir: Path):
 
 
 def bootload_recipes(db, recipes_dirs: list) -> int:
-    """Load all recipes from raw/recipes/ and core/recipes/ folders."""
+    """Load all recipes from logbook/recipes/."""
     print("\n" + "="*70)
     print("Loading Recipes")
     print("="*70)
@@ -689,7 +689,7 @@ def main():
     project_root = Path(__file__).parent
     ingredients_dir = project_root / 'raw' / 'ingredients'
     tags_dir = project_root / 'raw' / 'tags'
-    recipes_dirs = [project_root / 'raw' / 'recipes', project_root / 'core' / 'recipes']
+    recipes_dirs = [project_root / 'logbook' / 'recipes']
     
     # Check directories exist
     if not ingredients_dir.exists():
@@ -704,15 +704,6 @@ def main():
     for d in recipes_dirs:
         if not d.exists():
             d.mkdir(parents=True, exist_ok=True)
-
-    # A recipe must live in exactly one of raw/ and core/
-    seen = {}
-    for d in recipes_dirs:
-        for p in d.glob('*.json'):
-            if p.stem in seen:
-                print(f"\u2717 Error: recipe '{p.stem}' exists in both {seen[p.stem].parent} and {d}")
-                sys.exit(1)
-            seen[p.stem] = p
     
     # Preflight check: verify no duplicate ingredients
     if not preflight_check_ingredients(ingredients_dir):
@@ -756,7 +747,7 @@ def main():
         print("  - Ingredients (from raw/ingredients/)")
         print("  - Bundles (from raw/bundles.txt)")
         print("  - Tags (from raw/tags/)")
-        print("  - Recipes (from raw/recipes/ and core/recipes/)")
+        print("  - Recipes (from logbook/recipes/)")
         print()
         
     except Exception as e:

@@ -20,7 +20,7 @@
       </div>
     </div>
     <div class="control">
-      <span class="label">Cuisine</span>
+      <span class="label">Show</span>
       <div class="chips" id="filter"></div>
     </div>
   </div>
@@ -83,7 +83,8 @@ function save(key, value) { try { localStorage.setItem(key, value); } catch (e) 
 let group = load("group", "course");
 let filter = load("filter", "All");
 
-const cuisines = ["All", ...[...new Set(RECIPES.map(r => r.cuisine))].sort()];
+// Filter chips: every cuisine, plus Desserts as its own filter.
+const cuisines = ["All", ...[...new Set(RECIPES.map(r => r.cuisine))].sort(), "Desserts"];
 if (!cuisines.includes(filter)) filter = "All";
 
 function render() {
@@ -92,7 +93,8 @@ function render() {
   document.getElementById("filter").innerHTML = cuisines.map(c =>
     `<button data-value="${c}" aria-pressed="${c === filter}">${c}</button>`).join("");
 
-  const shown = RECIPES.filter(r => filter === "All" || r.cuisine === filter);
+  const shown = RECIPES.filter(r =>
+    filter === "All" || (filter === "Desserts" ? r.course === "Desserts" : r.cuisine === filter));
   const groups = {};
   for (const r of shown) (groups[r[group]] ||= []).push(r);
   const order = group === "course"

@@ -1,20 +1,29 @@
 {
   "name": "red bean couscous",
   "instructions": "",
-  "notes": "",
+  "notes": "SEASONING (2026-12-14): dried oregano, thyme, cumin, paprika, salt and pepper, finished with olive oil and lemon juice. Red beans = kidney beans here.",
   "why_i_like_this_recipe": "",
   "tags": [
     "pass",
     "grain",
     "side",
-    "middle eastern"
+    "mediterranean"
   ],
   "ingredients": [
-    "red beans",
     "couscous",
+    "red beans",
+    "oregano",
+    "thyme",
+    "cumin",
+    "paprika",
+    "olive oil",
+    "lemon",
+    "salt",
+    "black pepper"
+  ],
+  "secondary_ingredients": [
     "ghee"
   ],
-  "secondary_ingredients": [],
   "clashing_ingredients": [],
   "want_to_try": []
 }

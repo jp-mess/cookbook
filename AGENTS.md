@@ -8,6 +8,16 @@ for an explicit "push". When the remote has reshaped something you wrote
 (renames, splits, rule reversals), accept the remote version as the new
 baseline rather than re-asserting your old one.
 
+## No meta-commentary on the website
+
+Website recipe pages never comment on the state of the logbook or on how the
+page was made. No "the logbook has notes but no written steps; this method is
+assembled from them", no "not yet recorded in the logbook", no "this is a
+basic method", no inline "time/temperature not yet recorded" markers. The
+reader gets the recipe, not the editorial process. If a detail isn't
+recorded, write the step without it (vibes). The `todo` CSS class is retired
+— don't reintroduce it.
+
 ## No serving sizes, no amount apologies
 
 Do not add "serves N" lines or "amounts not yet recorded" notes (or variants:

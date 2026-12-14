@@ -11,20 +11,72 @@
   <h1>Cookbook</h1>
   <p class="byline">Finished recipes. The experiments live in the logbook.</p>
 
-  <h2>Bread</h2>
-  <ul class="recipe-list">
-    <li><a href="recipes/french-bread.html">French Bread<span>Adapted from Julia Child · two flour variants</span></a></li>
-  </ul>
+  <div class="controls">
+    <div class="control">
+      <span class="label">Group by</span>
+      <div class="seg" id="group">
+        <button data-value="course">Course</button>
+        <button data-value="cuisine">Cuisine</button>
+      </div>
+    </div>
+    <div class="control">
+      <span class="label">Cuisine</span>
+      <div class="chips" id="filter"></div>
+    </div>
+  </div>
 
-  <h2>Mains</h2>
-  <ul class="recipe-list">
-    <li><a href="recipes/chicken-pot-pie.html">Chicken Pot Pie<span>Leek and rosemary gravy · oil pastry top</span></a></li>
-  </ul>
-
-  <h2>Pastry</h2>
-  <ul class="recipe-list">
-    <li><a href="recipes/vegetable-oil-pie-crust.html">Vegetable Oil Pie Crust<span>No butter, no chilling · top-only or double crust</span></a></li>
-  </ul>
+  <div id="list"></div>
 </main>
+
+<script>
+// Add new recipes here.
+const RECIPES = [
+  { title: "French Bread", href: "recipes/french-bread.html", blurb: "Adapted from Julia Child · two flour variants", course: "Bread", cuisine: "French" },
+  { title: "Chicken Pot Pie", href: "recipes/chicken-pot-pie.html", blurb: "Leek and rosemary gravy · oil pastry top", course: "Mains", cuisine: "French" },
+  { title: "Chana Masala", href: "recipes/chana-masala.html", blurb: "Chickpeas with lemon zest and fresh rosemary", course: "Mains", cuisine: "Indian" },
+  { title: "Vegetable Oil Pie Crust", href: "recipes/vegetable-oil-pie-crust.html", blurb: "No butter, no chilling · top-only or double crust", course: "Pastry", cuisine: "American" },
+];
+const COURSE_ORDER = ["Mains", "Bread", "Pastry"];
+
+function load(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } }
+function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+
+let group = load("group", "course");
+let filter = load("filter", "All");
+
+const cuisines = ["All", ...[...new Set(RECIPES.map(r => r.cuisine))].sort()];
+if (!cuisines.includes(filter)) filter = "All";
+
+function render() {
+  document.querySelectorAll("#group button").forEach(b => b.setAttribute("aria-pressed", b.dataset.value === group));
+
+  document.getElementById("filter").innerHTML = cuisines.map(c =>
+    `<button data-value="${c}" aria-pressed="${c === filter}">${c}</button>`).join("");
+
+  const shown = RECIPES.filter(r => filter === "All" || r.cuisine === filter);
+  const groups = {};
+  for (const r of shown) (groups[r[group]] ||= []).push(r);
+  const order = group === "course"
+    ? Object.keys(groups).sort((a, b) => COURSE_ORDER.indexOf(a) - COURSE_ORDER.indexOf(b))
+    : Object.keys(groups).sort();
+
+  document.getElementById("list").innerHTML = order.map(name => `
+    <h2>${name}</h2>
+    <ul class="recipe-list">
+      ${groups[name].sort((a, b) => a.title.localeCompare(b.title)).map(r =>
+        `<li><a href="${r.href}">${r.title}<span>${group === "course" ? r.cuisine : r.course} · ${r.blurb}</span></a></li>`).join("")}
+    </ul>`).join("");
+}
+
+document.getElementById("group").addEventListener("click", e => {
+  if (!e.target.dataset.value) return;
+  group = e.target.dataset.value; save("group", group); render();
+});
+document.getElementById("filter").addEventListener("click", e => {
+  if (!e.target.dataset.value) return;
+  filter = e.target.dataset.value; save("filter", filter); render();
+});
+render();
+</script>
 </body>
 </html>

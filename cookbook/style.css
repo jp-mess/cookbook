@@ -46,3 +46,14 @@ li { margin: .35rem 0; }
 .recipe-list a { display: block; padding: .9rem 0; text-decoration: none; color: var(--text); }
 .recipe-list a:hover { color: var(--accent); }
 .recipe-list span { display: block; font: .85rem system-ui, sans-serif; color: var(--muted); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin: 1.75rem 0 .5rem; }
+.control { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.label { font: 600 .75rem system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.seg, .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.controls button {
+  font: .85rem system-ui, sans-serif; color: var(--text); background: var(--card);
+  border: 1px solid var(--rule); border-radius: 999px; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { border-color: var(--accent); }
+.controls button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }

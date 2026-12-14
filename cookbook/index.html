@@ -53,7 +53,7 @@ const RECIPES = [
   { title: "Aglio e Olio", href: "recipes/aglio-e-olio.html", blurb: "Olive oil, garlic, and chili", course: "Pasta", cuisine: "Italian" },
   { title: "Cacio e Pepe", href: "recipes/cacio-e-pepe.html", blurb: "Pecorino and toasted black pepper", course: "Pasta", cuisine: "Italian" },
   { title: "Alfredo", href: "recipes/alfredo.html", blurb: "The Roman original: butter and parmesan", course: "Pasta", cuisine: "Italian" },
-  { title: "Marcella's Tomato Sauce", href: "recipes/marcella-tomato-sauce.html", blurb: "Tomato, butter, onion · for gnocchi", course: "Pasta", cuisine: "Italian" },
+  { title: "Marcella's Gnocchi Sauce", href: "recipes/marcellas-gnocchi-sauce.html", blurb: "Tomato, butter, and onion", course: "Pasta", cuisine: "Italian" },
   { title: "Vodka Sauce", href: "recipes/vodka-sauce.html", blurb: "Dark tomato paste, vodka, cream, chili", course: "Pasta", cuisine: "Italian" },
   { title: "Supermarket Tomato Sauce", href: "recipes/supermarket-tomato-sauce.html", blurb: "Marcella-inspired, with porcini", course: "Pasta", cuisine: "Italian" },
   { title: "Basil Pesto Pasta", href: "recipes/basil-pesto-pasta.html", blurb: "Basil and pine nuts, by mortar or food processor", course: "Pasta", cuisine: "Italian" },
@@ -61,9 +61,14 @@ const RECIPES = [
   { title: "Wild Greens Pasta", href: "recipes/wild-greens-pasta.html", blurb: "Spinach, nuts, parmesan, lemon", course: "Pasta", cuisine: "Italian" },
   { title: "Bolognese", href: "recipes/bolognese.html", blurb: "Marcella's meat ragù, plus my version", course: "Pasta", cuisine: "Italian" },
   { title: "Red and Yellow Pepper Pasta", href: "recipes/red-yellow-pepper-pasta.html", blurb: "Marcella · sweet peppers, garlic, basil", course: "Pasta", cuisine: "Italian" },
+  { title: "Chicken Piccata", href: "recipes/chicken-piccata.html", blurb: "Floured cutlets, lemon-caper pan sauce", course: "Mains", cuisine: "Italian" },
+  { title: "Minestrone", href: "recipes/minestrone.html", blurb: "Soffritto, tomato, white beans, greens", course: "Soups", cuisine: "Italian" },
+  { title: "Lemon Celery Potatoes", href: "recipes/lemon-celery-potatoes.html", blurb: "Marcella · braised with olive oil and lemon", course: "Sides", cuisine: "Italian" },
+  { title: "Tegliata di Biete", href: "recipes/tegliata-di-biete.html", blurb: "Marcella · chard torte with raisins and pine nuts", course: "Sides", cuisine: "Italian" },
+  { title: "Tomato Balsamic Relish", href: "recipes/tomato-balsamic-relish.html", blurb: "Samin Nosrat · grated tomato, shallot, vinegars", course: "Sauces", cuisine: "Italian" },
   { title: "Vegetable Oil Pie Crust", href: "recipes/vegetable-oil-pie-crust.html", blurb: "No butter, no chilling · top-only or double crust", course: "Pastry", cuisine: "American" },
 ];
-const COURSE_ORDER = ["Mains", "Pasta", "Sides", "Sauces", "Bread", "Pastry"];
+const COURSE_ORDER = ["Mains", "Pasta", "Soups", "Sides", "Sauces", "Bread", "Pastry"];
 
 function load(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } }
 function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }

@@ -1,5 +1,13 @@
 # Agent conventions for this repo
 
+## Push often
+
+Multiple agents work this repo in parallel. Pull before you start work, and
+commit + push after each completed change — don't batch edits locally or wait
+for an explicit "push". When the remote has reshaped something you wrote
+(renames, splits, rule reversals), accept the remote version as the new
+baseline rather than re-asserting your old one.
+
 ## No serving sizes, no amount apologies
 
 Do not add "serves N" lines or "amounts not yet recorded" notes (or variants:

@@ -8,6 +8,14 @@ for an explicit "push". When the remote has reshaped something you wrote
 (renames, splits, rule reversals), accept the remote version as the new
 baseline rather than re-asserting your old one.
 
+## Run bootload.py before pushing
+
+Every recipe ingredient must exist as a canonical line in `raw/ingredients/`.
+Before pushing, run `python3 bootload.py` and confirm every recipe verifies
+(`✓ N/N recipe(s) verified successfully!`). If a recipe uses a new ingredient,
+append it to the fitting `raw/ingredients/*.txt` file in the same commit —
+next to its family (e.g. frisee beside endives/escarole), not just anywhere.
+
 ## No meta-commentary on the website
 
 Website recipe pages never comment on the state of the logbook or on how the

@@ -7,3 +7,4 @@ lettuce
 clovers/sprouts
 swiss chard
 romaine lettuce
+baby spring mix

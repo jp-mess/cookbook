@@ -76,7 +76,7 @@ const RECIPES = [
   { title: "Polenta", href: "recipes/polenta.html", blurb: "Bob's Red Mill, less salt · creamy or baked", course: "Sides", cuisine: "Italian" },
   { title: "Caprese Salad", href: "recipes/caprese-salad.html", blurb: "Greens, tomato balsamic relish, mozzarella, basil", course: "Salads", cuisine: "Italian" },
   { title: "Tomato Tart", href: "recipes/tomato-tart.html", blurb: "America's Test Kitchen · three-cheese base", course: "Mains", cuisine: "Italian" },
-  { title: "Buttermilk Panna Cotta", href: "recipes/buttermilk-panna-cotta.html", blurb: "Samin Nosrat · tangy, spoon it from the dish", course: "Desserts", cuisine: "Italian" },
+  { title: "Buttermilk Panna Cotta", href: "recipes/buttermilk-panna-cotta.html", blurb: "Samin Nosrat · tangy, spoon it from the dish", course: "Desserts", sub: "Spoonables", cuisine: "Italian" },
   { title: "Vegetarian Cincinnati Chili", href: "recipes/vegetarian-cincinnati-chili.html", blurb: "Beans over spaghetti, lots of cheddar", course: "Mains", cuisine: "American" },
   { title: "Gumbo", href: "recipes/gumbo.html", blurb: "Dark roux, chicken and shrimp, the trinity", course: "Mains", cuisine: "American" },
   { title: "Vegetarian Jambalaya", href: "recipes/vegetarian-jambalaya.html", blurb: "Mushrooms, vegan sausage, Cajun seasoning", course: "Mains", cuisine: "American" },
@@ -103,12 +103,12 @@ const RECIPES = [
   { title: "Chia Jam", href: "recipes/chia-jam.html", blurb: "Berries, chia, citrus", course: "Sauces", cuisine: "American" },
   { title: "Vegetable Oil Pie Crust", href: "recipes/vegetable-oil-pie-crust.html", blurb: "No butter, no chilling · top-only or double crust", course: "Pastry", cuisine: "American" },
   { title: "Butter Pie Crust", href: "recipes/butter-pie-crust.html", blurb: "The house crust · plain or whole-wheat savory · butter and/or shortening", course: "Pastry", cuisine: ["French", "American"] },
-  { title: "Chocolate Chip Cookies", href: "recipes/chocolate-chip-cookies.html", blurb: "Nicole Rucker · soft, cold butter, 30-minute freeze", course: "Desserts", cuisine: "American" },
-  { title: "Vanilla Crinkle Cookies", href: "recipes/vanilla-crinkle-cookies.html", blurb: "Nicole Rucker · crackly outside, squidgy inside, sprinkles", course: "Desserts", cuisine: "American" },
-  { title: "Tofu Brownie Cookies", href: "recipes/tofu-brownie-cookies.html", blurb: "Nicole Rucker · silken-tofu double chocolate", course: "Desserts", cuisine: "American" },
-  { title: "Gingerbread Cookies", href: "recipes/gingerbread-cookies.html", blurb: "Nicole Rucker · natural cocoa and black pepper", course: "Desserts", cuisine: "American" },
-  { title: "Pumpkin Cookies", href: "recipes/pumpkin-cookies.html", blurb: "In Bloom Bakery · chewy, dried pumpkin, spiced sugar roll", course: "Desserts", cuisine: "American" },
-  { title: "Russian Tea Cakes", href: "recipes/russian-tea-cakes.html", blurb: "Snowball cookies · walnuts, double powdered-sugar roll", course: "Desserts", cuisine: "Eastern" },
+  { title: "Chocolate Chip Cookies", href: "recipes/chocolate-chip-cookies.html", blurb: "Nicole Rucker · soft, cold butter, 30-minute freeze", course: "Desserts", sub: "Cookies", cuisine: "American" },
+  { title: "Vanilla Crinkle Cookies", href: "recipes/vanilla-crinkle-cookies.html", blurb: "Nicole Rucker · crackly outside, squidgy inside, sprinkles", course: "Desserts", sub: "Cookies", cuisine: "American" },
+  { title: "Tofu Brownie Cookies", href: "recipes/tofu-brownie-cookies.html", blurb: "Nicole Rucker · silken-tofu double chocolate", course: "Desserts", sub: "Cookies", cuisine: "American" },
+  { title: "Gingerbread Cookies", href: "recipes/gingerbread-cookies.html", blurb: "Nicole Rucker · natural cocoa and black pepper", course: "Desserts", sub: "Cookies", cuisine: "American" },
+  { title: "Pumpkin Cookies", href: "recipes/pumpkin-cookies.html", blurb: "In Bloom Bakery · chewy, dried pumpkin, spiced sugar roll", course: "Desserts", sub: "Cookies", cuisine: "American" },
+  { title: "Russian Tea Cakes", href: "recipes/russian-tea-cakes.html", blurb: "Snowball cookies · walnuts, double powdered-sugar roll", course: "Desserts", sub: "Cookies", cuisine: "Eastern" },
 ];
 const cuisinesOf = r => [].concat(r.cuisine);
 const COURSE_ORDER = ["Mains", "Pasta", "Soups", "Antipasti", "Salads", "Sides", "Sauces", "Bread", "Pastry", "Desserts"];
@@ -138,12 +138,24 @@ function render() {
     ? Object.keys(groups).sort((a, b) => COURSE_ORDER.indexOf(a) - COURSE_ORDER.indexOf(b))
     : Object.keys(groups).sort();
 
-  document.getElementById("list").innerHTML = order.map(name => `
+  const item = r =>
+    `<li><a href="${r.href}">${r.title}<span>${group === "course" ? cuisinesOf(r).join(" / ") : r.course} · ${r.blurb}</span></a></li>`;
+  document.getElementById("list").innerHTML = order.map(name => {
+    const items = groups[name].sort((a, b) => a.title.localeCompare(b.title));
+    if (group === "course" && items.some(r => r.sub)) {
+      const subs = [...new Set(items.map(r => r.sub || "Other"))].sort();
+      return `<h2>${name}</h2>` + subs.map(s => `
+    <h3>${s}</h3>
+    <ul class="recipe-list">
+      ${items.filter(r => (r.sub || "Other") === s).map(item).join("")}
+    </ul>`).join("");
+    }
+    return `
     <h2>${name}</h2>
     <ul class="recipe-list">
-      ${groups[name].sort((a, b) => a.title.localeCompare(b.title)).map(r =>
-        `<li><a href="${r.href}">${r.title}<span>${group === "course" ? cuisinesOf(r).join(" / ") : r.course} · ${r.blurb}</span></a></li>`).join("")}
-    </ul>`).join("");
+      ${items.map(item).join("")}
+    </ul>`;
+  }).join("");
 }
 
 document.getElementById("group").addEventListener("click", e => {

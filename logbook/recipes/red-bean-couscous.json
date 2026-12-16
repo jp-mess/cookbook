@@ -1,13 +1,15 @@
 {
   "name": "red bean couscous",
-  "instructions": "",
-  "notes": "SEASONING (2026-12-14): dried oregano, thyme, cumin, paprika, salt and pepper, finished with olive oil and lemon juice. Red beans = kidney beans here.",
+  "instructions": "Two versions. ISRAELI (PEARL) COUSCOUS IS THE BEST for both.\n\n=== VARIANT A — CAJUN ===\nCelery + bell peppers softened in BUTTER; OLD BAY + THYME; the red (kidney) beans are BRAISED WITH THE COUSCOUS in the liquid until tender. Salt, pepper.\n\n=== VARIANT B — MEDITERRANEAN SALAD ===\nCook the couscous. Beans are NOT braised — tossed in as they are. GARLIC + CUMIN + LEEKS sautéed in olive oil, then added ON TOP. LEMON JUICE, DICED RAW FENNEL BULB, OREGANO, olive oil, salt, pepper.",
+  "notes": "TWO VERSIONS (2026-12-16): cajun (old bay, thyme, butter, celery, peppers; beans braised with the couscous) and mediterranean salad (beans not braised; garlic/cumin/leeks sautéed and added on top; lemon juice, diced raw fennel bulb, oregano). Israeli couscous is the best.\n\nSEASONING (2026-12-14): dried oregano, thyme, cumin, paprika, salt and pepper, finished with olive oil and lemon juice. Red beans = kidney beans here.",
   "why_i_like_this_recipe": "",
   "tags": [
     "pass",
     "grain",
     "side",
-    "mediterranean"
+    "mediterranean",
+    "american",
+    "eastern european"
   ],
   "ingredients": [
     "couscous",
@@ -19,7 +21,15 @@
     "olive oil",
     "lemon",
     "salt",
-    "black pepper"
+    "black pepper",
+    "israeli couscous",
+    "old bay",
+    "butter",
+    "celery",
+    "bell peppers",
+    "garlic",
+    "leeks",
+    "fennel bulb"
   ],
   "secondary_ingredients": [
     "ghee"

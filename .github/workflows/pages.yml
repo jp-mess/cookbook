@@ -29,3 +29,5 @@ jobs:
           path: cookbook
       - id: deployment
         uses: actions/deploy-pages@v4
+
+# Pages source enabled in repo settings 2026-12-16

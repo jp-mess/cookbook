@@ -3,7 +3,7 @@
 Bootload script: Initialize database with ingredients, tags, and recipes from raw/ folder.
 - Ingredients from raw/ingredients/*.txt (filename = ingredient type)
 - Tags from raw/tags/*.txt (filename = subtag name)
-- Recipes from logbook/recipes/*.json (JSON recipe files)
+- Recipes from logbook-readonly-scratch/recipes/*.json (the read-only scratch logbook)
 """
 import sys
 from pathlib import Path
@@ -350,7 +350,7 @@ def bootload_tags(db, tags_dir: Path):
 
 
 def bootload_recipes(db, recipes_dirs: list) -> int:
-    """Load all recipes from logbook/recipes/."""
+    """Load all recipes from logbook-readonly-scratch/recipes/."""
     print("\n" + "="*70)
     print("Loading Recipes")
     print("="*70)
@@ -689,7 +689,7 @@ def main():
     project_root = Path(__file__).parent
     ingredients_dir = project_root / 'raw' / 'ingredients'
     tags_dir = project_root / 'raw' / 'tags'
-    recipes_dirs = [project_root / 'logbook' / 'recipes']
+    recipes_dirs = [project_root / 'logbook-readonly-scratch' / 'recipes']
     
     # Check directories exist
     if not ingredients_dir.exists():
@@ -747,7 +747,7 @@ def main():
         print("  - Ingredients (from raw/ingredients/)")
         print("  - Bundles (from raw/bundles.txt)")
         print("  - Tags (from raw/tags/)")
-        print("  - Recipes (from logbook/recipes/)")
+        print("  - Recipes (from logbook-readonly-scratch/recipes/)")
         print()
         
     except Exception as e:

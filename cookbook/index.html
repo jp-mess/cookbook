@@ -13,16 +13,21 @@
 
   <div class="controls">
     <div class="control">
-      <span class="label">Group by</span>
-      <div class="seg" id="group">
-        <button data-value="course">Course</button>
-        <button data-value="cuisine">Cuisine</button>
-      </div>
+      <span class="label">Region</span>
+      <div class="chips" id="region"></div>
     </div>
     <div class="control">
-      <span class="label">Show</span>
-      <div class="chips" id="filter"></div>
+      <span class="label">Type</span>
+      <div class="chips" id="type"></div>
     </div>
+    <div class="control">
+      <span class="label">Group by</span>
+      <div class="seg" id="group">
+        <button data-value="course">Type</button>
+        <button data-value="cuisine">Region</button>
+      </div>
+    </div>
+    <p class="count" id="count"></p>
   </div>
 
   <div id="list"></div>
@@ -89,7 +94,8 @@ const RECIPES = [
   { title: "Rosemary Potatoes", href: "recipes/rosemary-potatoes.html", blurb: "Boiled, baked, broiled, very crispy", course: "Sides", cuisine: "American" },
   { title: "Turnip Mashed Potatoes", href: "recipes/turnip-mashed-potatoes.html", blurb: "Cream and butter, cheddar or gravy on top", course: "Sides", cuisine: "American" },
   { title: "Basic Mixed Greens Salad", href: "recipes/basic-mixed-greens-salad.html", blurb: "Baby spring mix, Dijon vinaigrette", course: "Salads", cuisine: ["French", "American"] },
-  { title: "Cucumber Pear Salad", href: "recipes/cucumber-pear-salad.html", blurb: "Cucumber, pear, champagne vinegar", course: "Salads", cuisine: "American" },
+  { title: "Cucumber Pear Salad", href: "recipes/cucumber-pear-salad.html", blurb: "Cucumber, pear, champagne vinegar", course: "Salads", cuisine: ["French", "American"] },
+  { title: "Apple Celery Salad", href: "recipes/apple-celery-salad.html", blurb: "Lemon, mint · or built up with fennel and nuts", course: "Salads", cuisine: ["French", "American"] },
   { title: "Carolina Pulled Pork", href: "recipes/carolina-pulled-pork.html", blurb: "Cider vinegar braise · Eastern or Western", course: "Mains", cuisine: "American" },
   { title: "Chicken or Tofu Tenders", href: "recipes/chicken-or-tofu-tenders.html", blurb: "Flour, egg, breadcrumbs · with freezer fries", course: "Mains", cuisine: "American" },
   { title: "Boston Baked Beans", href: "recipes/baked-beans.html", blurb: "Molasses, Dijon, pork, hours in the oven", course: "Sides", cuisine: "American" },
@@ -121,21 +127,27 @@ const COURSE_ORDER = ["Mains", "Pasta", "Soups", "Antipasti", "Salads", "Sides",
 function load(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } }
 function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
-let group = load("group", "course");
-let filter = load("filter", "All");
+const regions = ["All", ...[...new Set(RECIPES.flatMap(cuisinesOf))].sort()];
+const types = ["All", ...COURSE_ORDER.filter(c => RECIPES.some(r => r.course === c))];
 
-// Filter chips: every cuisine, plus Desserts as its own filter.
-const cuisines = ["All", ...[...new Set(RECIPES.flatMap(cuisinesOf))].sort(), "Desserts"];
-if (!cuisines.includes(filter)) filter = "All";
+let group = load("group", "course");
+let region = load("region", "All"); if (!regions.includes(region)) region = "All";
+let type = load("type", "All"); if (!types.includes(type)) type = "All";
+
+const chips = (values, current) => values.map(v =>
+  `<button data-value="${v}" aria-pressed="${v === current}">${v}</button>`).join("");
 
 function render() {
   document.querySelectorAll("#group button").forEach(b => b.setAttribute("aria-pressed", b.dataset.value === group));
-
-  document.getElementById("filter").innerHTML = cuisines.map(c =>
-    `<button data-value="${c}" aria-pressed="${c === filter}">${c}</button>`).join("");
+  document.getElementById("region").innerHTML = chips(regions, region);
+  document.getElementById("type").innerHTML = chips(types, type);
 
   const shown = RECIPES.filter(r =>
-    filter === "All" || (filter === "Desserts" ? ["Cookies", "Spoonables"].includes(r.course) : cuisinesOf(r).includes(filter)));
+    (region === "All" || cuisinesOf(r).includes(region)) && (type === "All" || r.course === type));
+  const filtered = region !== "All" || type !== "All";
+  document.getElementById("count").innerHTML = `${shown.length} recipe${shown.length === 1 ? "" : "s"}` +
+    (filtered ? ` · <button class="clear" id="clear">Show all</button>` : "");
+
   const groups = {};
   for (const r of shown)
     for (const key of group === "course" ? [r.course] : cuisinesOf(r)) (groups[key] ||= []).push(r);
@@ -143,21 +155,23 @@ function render() {
     ? Object.keys(groups).sort((a, b) => COURSE_ORDER.indexOf(a) - COURSE_ORDER.indexOf(b))
     : Object.keys(groups).sort();
 
-  document.getElementById("list").innerHTML = order.map(name => `
+  document.getElementById("list").innerHTML = shown.length ? order.map(name => `
     <h2>${name}</h2>
     <ul class="recipe-list">
       ${groups[name].sort((a, b) => a.title.localeCompare(b.title)).map(r =>
         `<li><a href="${r.href}">${r.title}<span>${group === "course" ? cuisinesOf(r).join(" / ") : r.course} · ${r.blurb}</span></a></li>`).join("")}
-    </ul>`).join("");
+    </ul>`).join("") : `<p class="empty">Nothing here yet.</p>`;
 }
 
-document.getElementById("group").addEventListener("click", e => {
-  if (!e.target.dataset.value) return;
-  group = e.target.dataset.value; save("group", group); render();
-});
-document.getElementById("filter").addEventListener("click", e => {
-  if (!e.target.dataset.value) return;
-  filter = e.target.dataset.value; save("filter", filter); render();
+document.querySelector(".controls").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const where = b.parentElement.id;
+  if (b.id === "clear") { region = type = "All"; save("region", region); save("type", type); }
+  else if (where === "region") { region = b.dataset.value; save("region", region); }
+  else if (where === "type") { type = b.dataset.value; save("type", type); }
+  else if (where === "group") { group = b.dataset.value; save("group", group); }
+  else return;
+  render();
 });
 render();
 </script>

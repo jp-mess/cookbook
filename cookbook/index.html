@@ -101,7 +101,7 @@ const RECIPES = [
   { title: "Chicken or Tofu Tenders", href: "recipes/chicken-or-tofu-tenders.html", blurb: "Flour, egg, breadcrumbs · with freezer fries", course: "Mains", cuisine: "American" },
   { title: "Boston Baked Beans", href: "recipes/baked-beans.html", blurb: "Molasses, Dijon, pork, hours in the oven", course: "Sides", cuisine: "American" },
   { title: "Southern-Style Cornbread", href: "recipes/southern-style-cornbread.html", blurb: "Gritzer · all cornmeal, cast iron", course: "Bread", cuisine: "American" },
-  { title: "Sweet Potato Cornbread", href: "recipes/sweet-potato-cornbread.html", blurb: "Southern Roots · more cake than bread", course: "Bread", cuisine: "American" },
+  { title: "Sweet Potato Cornbread", href: "recipes/sweet-potato-cornbread.html", blurb: "Southern Roots · more cake than bread", course: "Cakes", cuisine: "American" },
   { title: "Tartines", href: "recipes/tartine.html", blurb: "Toast, spread, toppings · five combinations", course: "Sides", cuisine: ["French", "American"] },
   { title: "Tartar Sauce", href: "recipes/tartar-sauce.html", blurb: "Lots of chunky pickles in mayo", course: "Sauces", cuisine: ["French", "American"] },
   { title: "Sauce Andalouse", href: "recipes/sauce-andalouse.html", blurb: "Red pepper mayonnaise", course: "Sauces", cuisine: ["French", "American"] },
@@ -123,7 +123,7 @@ const RECIPES = [
   { title: "Russian Tea Cakes", href: "recipes/russian-tea-cakes.html", blurb: "Snowball cookies · walnuts, double powdered-sugar roll", course: "Cookies", cuisine: "Eastern" },
 ];
 const cuisinesOf = r => [].concat(r.cuisine);
-const COURSE_ORDER = ["Mains", "Pasta", "Soups", "Antipasti", "Salads", "Sides", "Sauces", "Bread", "Pastry", "Cookies", "Spoonables"];
+const COURSE_ORDER = ["Mains", "Pasta", "Soups", "Antipasti", "Salads", "Sides", "Sauces", "Bread", "Pastry", "Cakes", "Cookies", "Spoonables"];
 
 function load(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } }
 function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }

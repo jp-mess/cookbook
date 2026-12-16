@@ -162,9 +162,10 @@ const RECIPES = [
   { title: "Gingerbread Cookies", href: "recipes/gingerbread-cookies.html", blurb: "Nicole Rucker · natural cocoa and black pepper", course: "Cookies", cuisine: "American" },
   { title: "Pumpkin Cookies", href: "recipes/pumpkin-cookies.html", blurb: "In Bloom Bakery · chewy, dried pumpkin, spiced sugar roll", course: "Cookies", cuisine: "American" },
   { title: "Russian Tea Cakes", href: "recipes/russian-tea-cakes.html", blurb: "Snowball cookies · walnuts, double powdered-sugar roll", course: "Cookies", cuisine: "Eastern" },
+  { title: "White Bean Smoothie", href: "recipes/white-bean-smoothie.html", blurb: "Strawberries, yogurt, vanilla whey · beans for body", course: "Smoothies", cuisine: "American" },
 ];
 const cuisinesOf = r => [].concat(r.cuisine);
-const COURSE_ORDER = ["Mains", "Curries", "Wraps", "Pasta", "Soups", "Antipasti", "Salads", "Sides", "Sauces", "Bread", "Pastry", "Cakes", "Pies", "Toppings", "Cookies", "Spoonables"];
+const COURSE_ORDER = ["Mains", "Curries", "Wraps", "Pasta", "Soups", "Antipasti", "Salads", "Sides", "Sauces", "Bread", "Pastry", "Cakes", "Pies", "Toppings", "Cookies", "Spoonables", "Smoothies"];
 
 function load(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } }
 function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }

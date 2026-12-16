@@ -17,6 +17,7 @@
   }
 }
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -63,6 +64,16 @@ li { margin: .35rem 0; }
 }
 .controls button:hover { border-color: var(--accent); }
 .controls button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+/* Mobile */
+@media (max-width: 30rem) {
+  main { padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.8rem; }
+}
+@media (pointer: coarse) {
+  .controls button { padding: .55rem .95rem; }
+  .recipe-list a { padding: 1rem 0; }
+}
 
 .table-wrap { overflow-x: auto; margin: 1rem 0; }
 table { border-collapse: collapse; font: .85rem/1.4 system-ui, sans-serif; min-width: 100%; }

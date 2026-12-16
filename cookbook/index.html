@@ -78,7 +78,7 @@ const RECIPES = [
   { title: "Lemon Celery Potatoes", href: "recipes/lemon-celery-potatoes.html", blurb: "Marcella · braised with olive oil and lemon", course: "Sides", cuisine: "Italian" },
   { title: "Tegliata di Biete", href: "recipes/tegliata-di-biete.html", blurb: "Marcella · chard torte with raisins and pine nuts", course: "Sides", cuisine: "Italian" },
   { title: "Tomato Balsamic Relish", href: "recipes/tomato-balsamic-relish.html", blurb: "Samin Nosrat · grated tomato, shallot, vinegars", course: "Sauces", cuisine: "Italian" },
-  { title: "Mushroom Antipasto", href: "recipes/mushroom-antipasto.html", blurb: "Marcella · porcini and parsley", course: "Antipasti", cuisine: "Italian" },
+  { title: "Mushroom Polenta Antipasti", href: "recipes/mushroom-antipasto.html", blurb: "Marcella · porcini and parsley, over polenta", course: "Antipasti", cuisine: "Italian" },
   { title: "Zucchini Antipasto", href: "recipes/zucchini-antipasto.html", blurb: "Garlic and mint, or Marcella's floured with vinegar", course: "Antipasti", cuisine: "Italian" },
   { title: "Garlic Broccoli", href: "recipes/garlic-broccoli.html", blurb: "Garlic, chili, fennel, lemon", course: "Antipasti", cuisine: "Italian" },
   { title: "Polenta", href: "recipes/polenta.html", blurb: "Bob's Red Mill, less salt · creamy or baked", course: "Sides", cuisine: "Italian" },
@@ -139,6 +139,17 @@ const RECIPES = [
   { title: "Strawberry Compote", href: "recipes/strawberry-compote.html", blurb: "Lemon, sugar, cornstarch · keep it cold", course: "Toppings", cuisine: ["French", "American"] },
   { title: "Cream Cheese Frosting", href: "recipes/cream-cheese-frosting.html", blurb: "Two parts cream cheese to one butter", course: "Toppings", cuisine: "American" },
   { title: "Baker's Frosting", href: "recipes/bakers-frosting.html", blurb: "Shortening, water, cream of tartar · holds for hours", course: "Toppings", cuisine: "American" },
+  { title: "Diablo Shrimp", href: "recipes/diablo-shrimp.html", blurb: "Chipotle, fire-roasted tomato, Coca-Cola", course: "Mains", cuisine: "Mexican" },
+  { title: "Mexican Black Beans", href: "recipes/mexican-black-beans.html", blurb: "Quick, adobo, or stew · herbs and vinegar, no cumin", course: "Sides", cuisine: "Mexican" },
+  { title: "Refried Beans", href: "recipes/refried-beans.html", blurb: "Pintos, blended onion, lard", course: "Sides", cuisine: "Mexican" },
+  { title: "Mexican Rice", href: "recipes/mexican-rice.html", blurb: "Diana Kennedy · tomato, carrot, peas", course: "Sides", cuisine: "Mexican" },
+  { title: "Salsa Bruja", href: "recipes/salsa-bruja.html", blurb: "Rick Martínez · chile brine, pickled vegetables", course: "Sauces", cuisine: "Mexican" },
+  { title: "French Onion Soup", href: "recipes/french-onion-soup.html", blurb: "Julia's, or built up with beans, turnips, tarragon", course: "Soups", cuisine: "French" },
+  { title: "Sumac Chickpea Skillet", href: "recipes/sumac-chickpea-skillet.html", blurb: "Eggplant, cauliflower, tahini, yogurt, mint", course: "Mains", cuisine: "Eastern" },
+  { title: "Skillet Porkchops", href: "recipes/skillet-porkchops.html", blurb: "Brown butter, sage, white wine", course: "Mains", cuisine: "American" },
+  { title: "Apple Pie", href: "recipes/apple-pie.html", blurb: "Salted beurre manié · 425°F, then covered at 375°F", course: "Pies", cuisine: "American" },
+  { title: "Hummus", href: "recipes/hummus.html", blurb: "Chickpeas, tahini, lemon · no vinegar", course: "Sauces", cuisine: "Eastern" },
+  { title: "Strawberry Walnut Salad", href: "recipes/strawberry-walnut-salad.html", blurb: "Brie or goat cheese · strawberry peach vinaigrette", course: "Salads", cuisine: "Italian" },
   { title: "Chocolate Chip Cookies", href: "recipes/chocolate-chip-cookies.html", blurb: "Nicole Rucker · soft, cold butter, 30-minute freeze", course: "Cookies", cuisine: "American" },
   { title: "Vanilla Crinkle Cookies", href: "recipes/vanilla-crinkle-cookies.html", blurb: "Nicole Rucker · crackly outside, squidgy inside, sprinkles", course: "Cookies", cuisine: "American" },
   { title: "Tofu Brownie Cookies", href: "recipes/tofu-brownie-cookies.html", blurb: "Nicole Rucker · silken-tofu double chocolate", course: "Cookies", cuisine: "American" },
@@ -147,7 +158,7 @@ const RECIPES = [
   { title: "Russian Tea Cakes", href: "recipes/russian-tea-cakes.html", blurb: "Snowball cookies · walnuts, double powdered-sugar roll", course: "Cookies", cuisine: "Eastern" },
 ];
 const cuisinesOf = r => [].concat(r.cuisine);
-const COURSE_ORDER = ["Mains", "Pasta", "Soups", "Antipasti", "Salads", "Sides", "Sauces", "Bread", "Pastry", "Cakes", "Toppings", "Cookies", "Spoonables"];
+const COURSE_ORDER = ["Mains", "Pasta", "Soups", "Antipasti", "Salads", "Sides", "Sauces", "Bread", "Pastry", "Cakes", "Pies", "Toppings", "Cookies", "Spoonables"];
 
 function load(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } }
 function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }

@@ -27,3 +27,4 @@ chorizo
 abbots ground beef
 pancetta
 vegan sausage
+vegan hot dogs

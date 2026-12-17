@@ -97,7 +97,7 @@ const RECIPES = [
   { title: "Vegetarian Cincinnati Chili", href: "recipes/vegetarian-cincinnati-chili.html", blurb: "Beans over spaghetti, lots of cheddar", course: "Mains", cuisine: "American" },
   { title: "Gumbo", href: "recipes/gumbo.html", blurb: "Dark roux, chicken and shrimp, the trinity", course: "Mains", cuisine: "American" },
   { title: "Vegetarian Jambalaya", href: "recipes/vegetarian-jambalaya.html", blurb: "Mushrooms, vegan sausage, Cajun seasoning", course: "Mains", cuisine: "American" },
-  { title: "Milk Stout Braised Beef", href: "recipes/milk-stout-braised-beef.html", blurb: "Oxtail or short rib, milk stout, a pickle", course: "Mains", cuisine: ["American", "German"] },
+  { title: "Milk Stout Braised Beef", href: "recipes/milk-stout-braised-beef.html", blurb: "Oxtail or short rib, milk stout, a pickle", course: "Mains", cuisine: ["American", "German"], slowcook: true },
   { title: "Hot Dogs and Relish", href: "recipes/hot-dogs-and-relish.html", blurb: "Vegan dogs · pickle-Dijon relish, ketchup, peperoncini", course: "Mains", cuisine: ["German", "American"] },
   { title: "Schnitzel", href: "recipes/schnitzel.html", blurb: "Jennifer Segal · panko crust, bare with lemon and tartar", course: "Mains", cuisine: ["German", "American"] },
   { title: "Whole Chicken Roast", href: "recipes/whole-chicken-roast.html", blurb: "Spice rub, stuffed with dill, leeks, lemon", course: "Mains", cuisine: "American" },
@@ -119,7 +119,7 @@ const RECIPES = [
   { title: "Chicken Salad", href: "recipes/chicken-salad.html", blurb: "Food-processed spread · tarragon, dill, apple · in a tortilla", course: "Mains", cuisine: ["French", "American"] },
   { title: "Cucumber Pear Salad", href: "recipes/cucumber-pear-salad.html", blurb: "Cucumber, pear, champagne vinegar", course: "Salads", cuisine: ["French", "American"] },
   { title: "Apple Celery/Fennel Salad", href: "recipes/apple-celery-salad.html", blurb: "Lemon, mint · or built up with fennel and nuts", course: "Salads", cuisine: ["French", "American"] },
-  { title: "Carolina Pulled Pork", href: "recipes/carolina-pulled-pork.html", blurb: "Cider vinegar braise · Eastern or Western", course: "Mains", cuisine: "American", instapot: true },
+  { title: "Carolina Pulled Pork", href: "recipes/carolina-pulled-pork.html", blurb: "Cider vinegar braise · Eastern or Western", course: "Mains", cuisine: "American", slowcook: true },
   { title: "Chicken or Tofu Tenders", href: "recipes/chicken-or-tofu-tenders.html", blurb: "Flour, egg, breadcrumbs · with freezer fries", course: "Mains", cuisine: "American" },
   { title: "Boston Baked Beans", href: "recipes/baked-beans.html", blurb: "Molasses, Dijon, pork, hours in the oven", course: "Sides", cuisine: "American" },
   { title: "Southern-Style Cornbread", href: "recipes/southern-style-cornbread.html", blurb: "Gritzer · all cornmeal, cast iron", course: "Bread", cuisine: "American" },
@@ -181,11 +181,12 @@ function load(key, fallback) { try { return localStorage.getItem(key) || fallbac
 function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
 const regions = ["All", ...[...new Set(RECIPES.flatMap(cuisinesOf))].sort()];
-// Desserts and Instant Pot are types of their own in the filter: Desserts is
-// every sweet course at once; Instant Pot is the recipes flagged instapot.
+// Desserts, Instant Pot, and Slow Cook are types of their own in the filter:
+// Desserts is every sweet course at once; the other two are flagged recipes
+// (instapot = pressure cook; slowcook = the Instant Pot's slow-cook mode).
 const DESSERTS = ["Cakes", "Pies", "Toppings", "Cookies", "Spoonables"];
-const types = ["All", "Desserts", "Instant Pot", ...COURSE_ORDER.filter(c => RECIPES.some(r => r.course === c))];
-const ofType = (r, t) => t === "All" || r.course === t || (t === "Desserts" && DESSERTS.includes(r.course)) || (t === "Instant Pot" && !!r.instapot);
+const types = ["All", "Desserts", "Instant Pot", "Slow Cook", ...COURSE_ORDER.filter(c => RECIPES.some(r => r.course === c))];
+const ofType = (r, t) => t === "All" || r.course === t || (t === "Desserts" && DESSERTS.includes(r.course)) || (t === "Instant Pot" && !!r.instapot) || (t === "Slow Cook" && !!r.slowcook);
 
 let group = load("group", "course");
 let region = load("region", "All"); if (!regions.includes(region)) region = "All";

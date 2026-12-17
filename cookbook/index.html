@@ -38,15 +38,15 @@
 const RECIPES = [
   { title: "Basic Bread", href: "recipes/basic-bread.html", blurb: "Adapted from Julia Child · two flour variants", course: "Bread", cuisine: ["French", "American", "German", "Italian"] },
   { title: "Chicken Pot Pie", href: "recipes/chicken-pot-pie.html", blurb: "Leek and rosemary gravy · double crust", course: "Mains", cuisine: ["French", "American"] },
-  { title: "Chicken Soup", href: "recipes/chicken-soup.html", blurb: "An allium soup where the chicken is the guest · drop dumplings", course: "Mains", cuisine: ["French", "American"] },
+  { title: "Chicken Soup", href: "recipes/chicken-soup.html", blurb: "An allium soup where the chicken is the guest · drop dumplings", course: "Mains", cuisine: ["French", "American"], instapot: true },
   { title: "Beef Stew", href: "recipes/beef-stew.html", blurb: "Julia's boeuf bourguignon with my additions · vegetarian/Indian variant", course: "Mains", cuisine: "French" },
   { title: "Ratatouille", href: "recipes/ratatouille.html", blurb: "Chunky lathera-style or Keller's confit byaldi · over rice", course: "Mains", cuisine: "French" },
   { title: "Fasolakia Lathera", href: "recipes/fasolakia-lathera.html", blurb: "Greek olive-oil braise · sugar and dill are the signature", course: "Sides", cuisine: "Eastern" },
-  { title: "Quiche", href: "recipes/quiche.html", blurb: "Mushroom-nutmeg or leek-chorizo · cheese on the bottom", course: "Mains", cuisine: "French" },
+  { title: "Quiche", href: "recipes/quiche.html", blurb: "Mushroom-nutmeg or leek-chorizo · cheese on the bottom", course: "Mains", cuisine: "French", instapot: true },
   { title: "Chana Masala", href: "recipes/chana-masala.html", blurb: "Chickpeas with lemon zest and fresh rosemary", course: "Curries", cuisine: "Indian" },
   { title: "Chole Masala", href: "recipes/chole-masala.html", blurb: "Chickpeas in black tea with whole spices", course: "Curries", cuisine: "Indian" },
   { title: "Coconut Masoor Dal", href: "recipes/coconut-masoor-dal.html", blurb: "Sri Lankan parippu · red lentils, coconut milk, mustard-seed tempering", course: "Curries", cuisine: "Indian" },
-  { title: "Mediterranean Dal", href: "recipes/mediterranean-dal.html", blurb: "Brown lentils with chunky peppers and onions", course: "Curries", cuisine: "Indian" },
+  { title: "Mediterranean Dal", href: "recipes/mediterranean-dal.html", blurb: "Brown lentils with chunky peppers and onions", course: "Curries", cuisine: "Indian", instapot: true },
   { title: "Mint and Cilantro Lentils", href: "recipes/mint-cilantro-lentils.html", blurb: "Madhur Jaffrey's tarka dal with fresh herbs", course: "Curries", cuisine: "Indian" },
   { title: "Rajma", href: "recipes/rajma.html", blurb: "Kidney beans in a tomato paste and ghee gravy", course: "Curries", cuisine: "Indian" },
   { title: "Tikka Chicken or Tofu", href: "recipes/tikka-chicken-or-tofu.html", blurb: "Spiced yogurt marinade, broiled · great with tikka masala sauce", course: "Mains", cuisine: "Indian" },
@@ -61,7 +61,7 @@ const RECIPES = [
   { title: "White Bean Poblano Samosa", href: "recipes/white-bean-poblano-samosa.html", blurb: "Spiced white beans, poblano, Monterey Jack · or as a quesadilla", course: "Wraps", cuisine: "Indian" },
   { title: "Pesarattu Wrap", href: "recipes/pesarattu-wrap.html", blurb: "Mung bean paste, potatoes, cheddar, jam or chutney", course: "Wraps", cuisine: "Indian" },
   { title: "Red Bean Couscous", href: "recipes/red-bean-couscous.html", blurb: "Cajun and braised, or a fennel-lemon salad · Israeli couscous", course: "Sides", cuisine: ["American", "Eastern"] },
-  { title: "Turmeric Rice", href: "recipes/turmeric-rice.html", blurb: "Golden rice with cumin and bay", course: "Sides", cuisine: "Indian" },
+  { title: "Turmeric Rice", href: "recipes/turmeric-rice.html", blurb: "Golden rice with cumin and bay", course: "Sides", cuisine: "Indian", instapot: true },
   { title: "Tamarind Chutney", href: "recipes/tamarind-chutney.html", blurb: "Jam and tamarind, made pungent with whatever you have", course: "Sauces", cuisine: "Indian" },
   { title: "Aglio e Olio", href: "recipes/aglio-e-olio.html", blurb: "Olive oil, garlic, and chili", course: "Pasta", cuisine: "Italian" },
   { title: "Cacio e Pepe", href: "recipes/cacio-e-pepe.html", blurb: "Pecorino and toasted black pepper", course: "Pasta", cuisine: "Italian" },
@@ -76,10 +76,10 @@ const RECIPES = [
   { title: "Red and Yellow Pepper Pasta", href: "recipes/red-yellow-pepper-pasta.html", blurb: "Marcella · sweet peppers, garlic, basil", course: "Pasta", cuisine: "Italian" },
   { title: "Chicken Piccata", href: "recipes/chicken-piccata.html", blurb: "Floured cutlets, lemon-caper pan sauce", course: "Mains", cuisine: "Italian" },
   { title: "Chicken Alfredo Bake", href: "recipes/american-chicken-alfredo.html", blurb: "Poached chicken, cream, two cheeses · breadcrumb gratin top", course: "Mains", cuisine: ["Italian", "American"] },
-  { title: "Shiitake Lentil Soup", href: "recipes/shiitake-lentil-soup.html", blurb: "Pardina lentils, dark stock, tomato · Instant Pot", course: "Soups", cuisine: ["French", "Italian"] },
+  { title: "Shiitake Lentil Soup", href: "recipes/shiitake-lentil-soup.html", blurb: "Pardina lentils, dark stock, tomato · Instant Pot", course: "Soups", cuisine: ["French", "Italian"], instapot: true },
   { title: "Chard and Chickpea Soup", href: "recipes/chard-and-chickpea-soup.html", blurb: "Chard stalks, chickpeas, bell pepper, fresh tomato, chicken stock", course: "Soups", cuisine: ["French", "Italian"] },
   { title: "Minestrone", href: "recipes/minestrone.html", blurb: "Soffritto, tomato, white beans, greens", course: "Soups", cuisine: "Italian" },
-  { title: "French Lentils", href: "recipes/french-lentils.html", blurb: "A dark-stock stew, or a sherry-butter Le Puy side", course: "Soups", cuisine: "French" },
+  { title: "French Lentils", href: "recipes/french-lentils.html", blurb: "A dark-stock stew, or a sherry-butter Le Puy side", course: "Soups", cuisine: "French", instapot: true },
   { title: "Lemon Celery Potatoes", href: "recipes/lemon-celery-potatoes.html", blurb: "Marcella · braised with olive oil and lemon", course: "Sides", cuisine: "Italian" },
   { title: "Tegliata di Biete", href: "recipes/tegliata-di-biete.html", blurb: "Marcella · chard torte with raisins and pine nuts", course: "Sides", cuisine: "Italian" },
   { title: "Tomato Balsamic Relish", href: "recipes/tomato-balsamic-relish.html", blurb: "Samin Nosrat · grated tomato, shallot, vinegars", course: "Sauces", cuisine: "Italian" },
@@ -89,7 +89,7 @@ const RECIPES = [
   { title: "Genoa Anchovy Potatoes", href: "recipes/genoa-anchovy-potatoes.html", blurb: "Marcella · pan-roasted on dissolved anchovies, garlic, parsley", course: "Antipasti", cuisine: "Italian" },
   { title: "Zucchini Antipasto", href: "recipes/zucchini-antipasto.html", blurb: "Garlic and mint, or Marcella's floured with vinegar", course: "Antipasti", cuisine: "Italian" },
   { title: "Garlic Broccoli", href: "recipes/garlic-broccoli.html", blurb: "Broccoli or green beans · garlic, chili, optional lemon", course: "Antipasti", cuisine: "Italian" },
-  { title: "Polenta", href: "recipes/polenta.html", blurb: "Bob's Red Mill, less salt · creamy or baked", course: "Sides", cuisine: "Italian" },
+  { title: "Polenta", href: "recipes/polenta.html", blurb: "Bob's Red Mill, less salt · creamy or baked", course: "Sides", cuisine: "Italian", instapot: true },
   { title: "Caprese Salad", href: "recipes/caprese-salad.html", blurb: "Greens, tomato balsamic relish, mozzarella, basil", course: "Salads", cuisine: "Italian" },
   { title: "Tomato Tart", href: "recipes/tomato-tart.html", blurb: "America's Test Kitchen · three-cheese base", course: "Mains", cuisine: "Italian" },
   { title: "Tofu Chocolate Mousse", href: "recipes/tofu-chocolate-mousse.html", blurb: "Vegan · silken tofu, chocolate, blended nuts", course: "Spoonables", cuisine: "French" },
@@ -119,7 +119,7 @@ const RECIPES = [
   { title: "Chicken Salad", href: "recipes/chicken-salad.html", blurb: "Food-processed spread · tarragon, dill, apple · in a tortilla", course: "Mains", cuisine: ["French", "American"] },
   { title: "Cucumber Pear Salad", href: "recipes/cucumber-pear-salad.html", blurb: "Cucumber, pear, champagne vinegar", course: "Salads", cuisine: ["French", "American"] },
   { title: "Apple Celery/Fennel Salad", href: "recipes/apple-celery-salad.html", blurb: "Lemon, mint · or built up with fennel and nuts", course: "Salads", cuisine: ["French", "American"] },
-  { title: "Carolina Pulled Pork", href: "recipes/carolina-pulled-pork.html", blurb: "Cider vinegar braise · Eastern or Western", course: "Mains", cuisine: "American" },
+  { title: "Carolina Pulled Pork", href: "recipes/carolina-pulled-pork.html", blurb: "Cider vinegar braise · Eastern or Western", course: "Mains", cuisine: "American", instapot: true },
   { title: "Chicken or Tofu Tenders", href: "recipes/chicken-or-tofu-tenders.html", blurb: "Flour, egg, breadcrumbs · with freezer fries", course: "Mains", cuisine: "American" },
   { title: "Boston Baked Beans", href: "recipes/baked-beans.html", blurb: "Molasses, Dijon, pork, hours in the oven", course: "Sides", cuisine: "American" },
   { title: "Southern-Style Cornbread", href: "recipes/southern-style-cornbread.html", blurb: "Gritzer · all cornmeal, cast iron", course: "Bread", cuisine: "American" },
@@ -155,7 +155,7 @@ const RECIPES = [
   { title: "Diablo Shrimp", href: "recipes/diablo-shrimp.html", blurb: "Chipotle, fire-roasted tomato, Coca-Cola", course: "Mains", cuisine: "Mexican" },
   { title: "Mexican Black Beans", href: "recipes/mexican-black-beans.html", blurb: "Quick, adobo, or stew · herbs and chipotle, no cumin", course: "Sides", cuisine: "Mexican" },
   { title: "Refried Beans", href: "recipes/refried-beans.html", blurb: "Pintos blended in stock, fried in lard", course: "Sides", cuisine: "Mexican" },
-  { title: "Mexican Rice", href: "recipes/mexican-rice.html", blurb: "Diana Kennedy · tomato, carrot, peas", course: "Sides", cuisine: "Mexican" },
+  { title: "Mexican Rice", href: "recipes/mexican-rice.html", blurb: "Diana Kennedy · tomato, carrot, peas", course: "Sides", cuisine: "Mexican", instapot: true },
   { title: "Salsa Bruja", href: "recipes/salsa-bruja.html", blurb: "Rick Martínez · chile brine, pickled vegetables", course: "Sauces", cuisine: "Mexican" },
   { title: "French Onion Soup", href: "recipes/french-onion-soup.html", blurb: "Julia's, or built up with beans, turnips, tarragon", course: "Soups", cuisine: "French" },
   { title: "Sumac Chickpea Skillet", href: "recipes/sumac-chickpea-skillet.html", blurb: "Eggplant, cauliflower, tahini, yogurt, mint", course: "Mains", cuisine: "Eastern" },
@@ -181,10 +181,11 @@ function load(key, fallback) { try { return localStorage.getItem(key) || fallbac
 function save(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
 const regions = ["All", ...[...new Set(RECIPES.flatMap(cuisinesOf))].sort()];
-// Desserts is a type of its own in the filter: every sweet course at once.
+// Desserts and Instant Pot are types of their own in the filter: Desserts is
+// every sweet course at once; Instant Pot is the recipes flagged instapot.
 const DESSERTS = ["Cakes", "Pies", "Toppings", "Cookies", "Spoonables"];
-const types = ["All", "Desserts", ...COURSE_ORDER.filter(c => RECIPES.some(r => r.course === c))];
-const ofType = (r, t) => t === "All" || r.course === t || (t === "Desserts" && DESSERTS.includes(r.course));
+const types = ["All", "Desserts", "Instant Pot", ...COURSE_ORDER.filter(c => RECIPES.some(r => r.course === c))];
+const ofType = (r, t) => t === "All" || r.course === t || (t === "Desserts" && DESSERTS.includes(r.course)) || (t === "Instant Pot" && !!r.instapot);
 
 let group = load("group", "course");
 let region = load("region", "All"); if (!regions.includes(region)) region = "All";

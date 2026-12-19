@@ -13,6 +13,10 @@
 
   <div class="controls">
     <div class="control">
+      <span class="label">Search</span>
+      <input type="search" id="q" placeholder="Ingredients, e.g. chard, coconut" autocomplete="off">
+    </div>
+    <div class="control">
       <span class="label">Region</span>
       <div class="chips" id="region"></div>
     </div>
@@ -191,6 +195,38 @@ const ofType = (r, t) => t === "All" || r.course === t || (t === "Desserts" && D
 let group = load("group", "course");
 let region = load("region", "All"); if (!regions.includes(region)) region = "All";
 let type = load("type", "All"); if (!types.includes(type)) type = "All";
+let query = "";
+
+// Ingredient search: on first use, fetch every recipe page and keep the text of
+// its ingredient lists and tables (outside Method/Tips-style sections). Comma-
+// separated terms must all match the title, blurb, or an ingredient line.
+const SKIP = /^(method|tips|to try|serving|serve with|used in)$/i;
+const INGREDIENTS = {};
+let indexing = null;
+function buildIndex() {
+  return indexing ||= Promise.all(RECIPES.map(r => fetch(r.href).then(res => res.text()).then(html => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const lines = [], steps = []; let skip = false;
+    for (const el of doc.querySelectorAll("main h2, main li, main tr")) {
+      if (el.tagName === "H2") { skip = SKIP.test(el.textContent.trim()); continue; }
+      if (skip) continue;
+      const text = el.textContent.replace(/\s+/g, " ").trim();
+      (el.tagName === "LI" && el.closest("ol") ? steps : lines).push(text);
+    }
+    INGREDIENTS[r.href] = lines.length ? lines : steps; // pages with no ingredient list: search the steps
+  }).catch(() => {}))).then(render);
+}
+const terms = () => query.toLowerCase().split(",").map(t => t.trim()).filter(Boolean);
+function matches(r) {
+  const lines = INGREDIENTS[r.href] || [];
+  return terms().every(t => r.title.toLowerCase().includes(t) || r.blurb.toLowerCase().includes(t) ||
+    lines.some(l => l.toLowerCase().includes(t)));
+}
+function hit(r) {
+  const ts = terms(); if (!ts.length) return "";
+  const l = (INGREDIENTS[r.href] || []).find(l => ts.some(t => l.toLowerCase().includes(t)));
+  return l ? `<span class="hit">${l.replace(/</g, "&lt;")}</span>` : "";
+}
 
 const chips = (values, current) => values.map(v =>
   `<button data-value="${v}" aria-pressed="${v === current}">${v}</button>`).join("");
@@ -201,8 +237,8 @@ function render() {
   document.getElementById("type").innerHTML = chips(types, type);
 
   const shown = RECIPES.filter(r =>
-    (region === "All" || cuisinesOf(r).includes(region)) && ofType(r, type));
-  const filtered = region !== "All" || type !== "All";
+    (region === "All" || cuisinesOf(r).includes(region)) && ofType(r, type) && matches(r));
+  const filtered = region !== "All" || type !== "All" || query;
   document.getElementById("count").innerHTML = `${shown.length} recipe${shown.length === 1 ? "" : "s"}` +
     (filtered ? ` · <button class="clear" id="clear">Show all</button>` : "");
 
@@ -217,20 +253,21 @@ function render() {
     <h2>${name}</h2>
     <ul class="recipe-list">
       ${groups[name].sort((a, b) => a.title.localeCompare(b.title)).map(r =>
-        `<li><a href="${r.href}">${r.title}<span>${group === "course" ? cuisinesOf(r).join(" / ") : r.course} · ${r.blurb}</span></a></li>`).join("")}
+        `<li><a href="${r.href}">${r.title}<span>${group === "course" ? cuisinesOf(r).join(" / ") : r.course} · ${r.blurb}</span>${hit(r)}</a></li>`).join("")}
     </ul>`).join("") : `<p class="empty">Nothing here yet.</p>`;
 }
 
 document.querySelector(".controls").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const where = b.parentElement.id;
-  if (b.id === "clear") { region = type = "All"; save("region", region); save("type", type); }
+  if (b.id === "clear") { region = type = "All"; query = document.getElementById("q").value = ""; save("region", region); save("type", type); }
   else if (where === "region") { region = b.dataset.value; save("region", region); }
   else if (where === "type") { type = b.dataset.value; save("type", type); }
   else if (where === "group") { group = b.dataset.value; save("group", group); }
   else return;
   render();
 });
+document.getElementById("q").addEventListener("input", e => { query = e.target.value; buildIndex(); render(); });
 render();
 </script>
 </body>

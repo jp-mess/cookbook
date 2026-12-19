@@ -55,6 +55,12 @@ li { margin: .35rem 0; }
 @media (max-width: 30rem) { .control { grid-template-columns: 1fr; gap: .3rem; } .control .label { padding-top: 0; } }
 .count { margin: .2rem 0 0; font: .85rem system-ui, sans-serif; color: var(--muted); }
 .controls button.clear { padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; font-size: .85rem; }
+#q {
+  width: 100%; box-sizing: border-box; font: .95rem system-ui, sans-serif; color: var(--text);
+  background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: .45rem .9rem;
+}
+#q:focus { outline: none; border-color: var(--accent); }
+.recipe-list span.hit { color: var(--accent); }
 .empty { color: var(--muted); font-style: italic; }
 .label { font: 600 .75rem system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .seg, .chips { display: flex; flex-wrap: wrap; gap: .4rem; }

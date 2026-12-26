@@ -8,7 +8,10 @@
 </head>
 <body>
 <main>
-  <h1>Cookbook</h1>
+  <div class="top">
+    <h1>Cookbook</h1>
+    <button id="refresh" type="button">↻ Refresh</button>
+  </div>
   <p class="byline">The cookbook: recipes, R&amp;D, and references.</p>
 
   <div class="controls">
@@ -273,6 +276,27 @@ document.querySelector(".controls").addEventListener("click", e => {
   render();
 });
 document.getElementById("q").addEventListener("input", e => { query = e.target.value; buildIndex(); render(); });
+
+// Refresh: re-download the list, the styles, and every recipe page past the
+// browser cache, then reload. The home screen app has no reload of its own.
+document.getElementById("refresh").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  const fresh = async url => {
+    const res = await fetch(url, { cache: "reload" });
+    if (!res.ok) throw new Error(url);
+    return res.text();
+  };
+  b.disabled = true; b.textContent = "Refreshing…";
+  try {
+    const [html] = await Promise.all([fresh("index.html"), fresh("./"), fresh("style.css")]);
+    const pages = [...html.matchAll(/href: "(recipes\/[^"]+)"/g)].map(m => m[1]);
+    await Promise.allSettled(pages.map(fresh));
+    location.reload();
+  } catch (err) {
+    b.textContent = "Couldn't refresh";
+    setTimeout(() => { b.disabled = false; b.textContent = "↻ Refresh"; }, 2500);
+  }
+});
 render();
 </script>
 </body>
